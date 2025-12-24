@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Space Login</title>
+<style>
+/* ===== RESET ===== */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+    height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: radial-gradient(circle at top, #1b2735, #090a0f);
+    color: #fff;
+}
+
+/* ===== STARS ===== */
+.stars {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background:
+        radial-gradient(1px 1px at 20% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 80% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 50% 80%, #fff, transparent),
+        radial-gradient(2px 2px at 70% 60%, #fff, transparent),
+        radial-gradient(1px 1px at 10% 70%, #fff, transparent);
+    animation: twinkle 6s infinite alternate;
+}
+@keyframes twinkle {
+    from { opacity: 0.4; }
+    to   { opacity: 1; }
+}
+
+/* ===== LOGIN CARD ===== */
+.login-box {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 360px;
+    height: 420px;
+    backdrop-filter: blur(12px);
+    background: rgba(255,255,255,0.08);
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,0.2);
+    box-shadow: 0 0 40px rgba(0,150,255,0.3);
+    padding: 40px;
+    text-align: center;
+    transition: 0.6s ease;
+}
+
+.login-box h1 {
+    margin-bottom: 25px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 15px #4fc3ff;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 14px;
+    margin: 12px 0;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.15);
+    color: white;
+    font-size: 15px;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    background: linear-gradient(135deg, #4fc3ff, #8e2de2);
+    color: #fff;
+    box-shadow: 0 0 20px rgba(79,195,255,0.6);
+}
+
+.error {
+    margin-top: 15px;
+    color: #ff6b6b;
+    font-size: 14px;
+    display: none;
+}
+
+/* ===== SHAKE ===== */
+.shake {
+    animation: shake 0.4s;
+}
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    50% { transform: translateX(6px); }
+    75% { transform: translateX(-6px); }
+    100% { transform: translateX(0); }
+}
+
+/* ===== BUBBLES ===== */
+.bubble {
+    position: absolute;
+    top: -100px;
+    border-radius: 50%;
+    background: radial-gradient(circle at top, #9be7ff, #4fc3ff);
+    color: #002;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    box-shadow: 0 0 25px rgba(79,195,255,0.9);
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<div class="login-box" id="loginBox">
+    <h1>🚀 SPACE LOGIN</h1>
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="login()">LOGIN</button>
+    <div class="error" id="error">Username atau Password salah</div>
+</div>
+
+<script>
+/* ===== VARIABEL LOGIN ===== */
+const USERNAME_BENAR = "fahrul";
+const PASSWORD_BENAR = "fahrul";
+
+function login() {
+    const u = document.getElementById("username").value;
+    const p = document.getElementById("password").value;
+    const box = document.getElementById("loginBox");
+    const err = document.getElementById("error");
+
+    if (u === USERNAME_BENAR && p === PASSWORD_BENAR) {
+        box.style.opacity = "0";
+        setTimeout(() => box.style.display = "none", 600);
+        spawnBubbles();
+    } else {
+        err.style.display = "block";
+        box.classList.add("shake");
+        setTimeout(() => box.classList.remove("shake"), 400);
+    }
+}
+
+function spawnBubbles() {
+    for (let i = 0; i < 25; i++) {
+        setTimeout(() => {
+            const bubble = document.createElement("div");
+            bubble.className = "bubble";
+            const size = Math.random() * 80 + 40;
+            bubble.style.width = size + "px";
+            bubble.style.height = size + "px";
+            bubble.style.left = Math.random() * 100 + "vw";
+            bubble.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            bubble.innerText = "LOGIN\nBERHASIL";
+            document.body.appendChild(bubble);
+            setTimeout(() => bubble.remove(), 6000);
+        }, i * 120);
+    }
+}
+</script>
+</body>
+</html>
