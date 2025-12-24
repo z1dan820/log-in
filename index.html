@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Space Login</title>
 <style>
 /* ===== RESET ===== */
@@ -37,14 +38,15 @@ body {
     position: absolute;
     inset: 0;
     margin: auto;
-    width: 360px;
-    height: 420px;
+    width: 90%;
+    max-width: 360px;
+    height: auto;
     backdrop-filter: blur(12px);
     background: rgba(255,255,255,0.08);
     border-radius: 18px;
     border: 1px solid rgba(255,255,255,0.2);
     box-shadow: 0 0 40px rgba(0,150,255,0.3);
-    padding: 40px;
+    padding: 40px 20px;
     text-align: center;
     transition: 0.6s ease;
 }
@@ -53,6 +55,7 @@ body {
     margin-bottom: 25px;
     letter-spacing: 2px;
     text-shadow: 0 0 15px #4fc3ff;
+    font-size: 1.8rem;
 }
 
 .login-box input {
@@ -64,7 +67,7 @@ body {
     outline: none;
     background: rgba(255,255,255,0.15);
     color: white;
-    font-size: 15px;
+    font-size: 1rem;
 }
 
 .login-box button {
@@ -74,7 +77,7 @@ body {
     border-radius: 12px;
     border: none;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 1.1rem;
     font-weight: bold;
     background: linear-gradient(135deg, #4fc3ff, #8e2de2);
     color: #fff;
@@ -84,7 +87,7 @@ body {
 .error {
     margin-top: 15px;
     color: #ff6b6b;
-    font-size: 14px;
+    font-size: 0.9rem;
     display: none;
 }
 
@@ -113,6 +116,9 @@ body {
     font-weight: bold;
     box-shadow: 0 0 25px rgba(79,195,255,0.9);
     animation: fall linear forwards;
+    text-align: center;
+    white-space: pre-line;
+    font-size: 0.9rem;
 }
 
 @keyframes fall {
@@ -120,6 +126,14 @@ body {
         transform: translateY(120vh) rotate(360deg);
         opacity: 0;
     }
+}
+
+/* ===== RESPONSIVE TEXT ===== */
+@media (max-width: 400px) {
+    .login-box h1 { font-size: 1.5rem; }
+    .login-box input { font-size: 0.95rem; padding: 12px; }
+    .login-box button { font-size: 1rem; padding: 12px; }
+    .bubble { font-size: 0.8rem; }
 }
 </style>
 </head>
@@ -136,9 +150,8 @@ body {
 </div>
 
 <script>
-/* ===== VARIABEL LOGIN ===== */
-const USERNAME_BENAR = "fahrul";
-const PASSWORD_BENAR = "fahrul";
+const USERNAME_BENAR = "admin";
+const PASSWORD_BENAR = "12345";
 
 function login() {
     const u = document.getElementById("username").value;
@@ -162,7 +175,7 @@ function spawnBubbles() {
         setTimeout(() => {
             const bubble = document.createElement("div");
             bubble.className = "bubble";
-            const size = Math.random() * 80 + 40;
+            const size = Math.random() * 60 + 40; // ukuran lebih kecil untuk mobile
             bubble.style.width = size + "px";
             bubble.style.height = size + "px";
             bubble.style.left = Math.random() * 100 + "vw";
